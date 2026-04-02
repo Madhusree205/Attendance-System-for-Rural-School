@@ -10,16 +10,8 @@ class AttendanceScanner {
         this.scanCount = 0;
         this.selectedDate = new Date().toISOString().split('T')[0]; // Always use current date
         
-        // Firebase configuration
-        this.firebaseConfig = {
-            apiKey: "AIzaSyDZ5SOWINosulgoIjcobAfiNEXuMiY4RUY",
-            authDomain: "rural-attendance.firebaseapp.com",
-            projectId: "rural-attendance",
-            storageBucket: "rural-attendance.firebasestorage.app",
-            messagingSenderId: "340744415747",
-            appId: "1:340744415747:web:3d7d7634ee43b33444bc36",
-            measurementId: "G-KBGB79CN0Z"
-        };
+        // Firebase configuration loaded from env.js
+        this.firebaseConfig = (typeof firebaseEnvConfig !== 'undefined') ? firebaseEnvConfig : {};
         
         this.db = null;
         this.isOnline = navigator.onLine;
